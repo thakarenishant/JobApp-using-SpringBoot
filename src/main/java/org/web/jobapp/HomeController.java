@@ -25,9 +25,9 @@ public class HomeController {
     }
     @GetMapping("/viewalljobs")
     public String viewalljobs(Model model) {
-        List<JobPost>jobs=jobService.getJobs();
-        model.addAllAttributes(jobs);
-        System.out.println(Arrays.toString(jobs.toArray()));
+        List<JobPost>jobPost=jobService.getJobs();
+        model.addAttribute("jobPosts",jobPost);
+
         System.out.println("viewalljobs called");
         return "ViewAllJob";
     }
@@ -37,9 +37,12 @@ public class HomeController {
         return "AddJob";
     }
     @PostMapping("/handleForm")
-    public String handleForm(@ModelAttribute JobPost job) {
+    public String handleForm(@ModelAttribute JobPost job, Model model) {
         System.out.println("handleForm called");
+        System.out.println("Received job: " + job);
         jobService.saveJob(job);
+        model.addAttribute("jobPost", job);
+
         return "Success";
     }
 

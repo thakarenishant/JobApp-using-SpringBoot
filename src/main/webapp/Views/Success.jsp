@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
          pageEncoding="UTF-8"%>
-<%@ page import="com.telusko.JobApp.model.JobPost" %>
+<%@ page import="org.web.jobapp.Model.JobPost" %>
 <%@page isELIgnored="false" %>
 <!DOCTYPE html>
 <html lang="en">
@@ -53,12 +53,21 @@
     </div>
 </nav>
 
-
-
 <%
     JobPost myJobPost = (JobPost) request.getAttribute("jobPost");
+    if (myJobPost == null) {
 %>
-
+<div class="container mt-5">
+    <div class="alert alert-success text-center">
+        <h2>Job Posted Successfully!</h2>
+        <p>Your job has been added to our database.</p>
+        <a href="/viewalljobs" class="btn btn-primary">View All Jobs</a>
+        <a href="/home" class="btn btn-secondary">Back to Home</a>
+    </div>
+</div>
+<%
+    } else {
+%>
 
 <div class="container mt-5">
     <h2 class="mb-4 text-center font-weight-bold">Job Post Details</h2>
@@ -78,19 +87,26 @@
                     <p class="card-text">
                         <strong>Tech Stack:</strong>
                     <ul>
-                        <% for (String tech : myJobPost.getPostTechStack()) { %>
+                        <% if (myJobPost.getPostTechStack() != null) {
+                               for (String tech : myJobPost.getPostTechStack()) { %>
                         <li><%= tech %></li>
-                        <% } %>
+                        <% }
+                           } %>
                     </ul>
                     </p>
                 </div>
                 <div class="card-footer">
-                    <!-- Optional footer content -->
+                    <a href="/viewalljobs" class="btn btn-primary">View All Jobs</a>
+                    <a href="/home" class="btn btn-secondary">Back to Home</a>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+<%
+    }
+%>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"

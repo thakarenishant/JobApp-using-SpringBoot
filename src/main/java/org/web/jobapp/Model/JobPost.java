@@ -1,6 +1,7 @@
 package org.web.jobapp.Model;
 
 import lombok.AllArgsConstructor;
+import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -9,15 +10,16 @@ import java.util.List;
 @Component
 @NoArgsConstructor
 @AllArgsConstructor
+@Data
 public class JobPost {
     private int postId;
     private String postProfile;
     private String postDesc;
     private Integer reqExperience;
     private List<String> postTechStack;
+    
     @Override
     public String toString() {
-        return "JobPost{postId='" + postId + "', profile='" + postProfile + "', description='"+postDesc+"', reqExperience=}";
+        return "JobPost{postId='" + postId + "', profile='" + postProfile + "', description='" + postDesc + "', reqExperience=" + reqExperience + "}";
     }
-
 }

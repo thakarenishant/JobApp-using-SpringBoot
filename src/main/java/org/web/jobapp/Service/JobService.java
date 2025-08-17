@@ -14,6 +14,7 @@ public class JobService {
 
     public void saveJob(JobPost job) {
         jobRepo.AddJob(job);
+        System.out.println("saveJob called by service");
     }
 
     public List<JobPost> getJobs(){

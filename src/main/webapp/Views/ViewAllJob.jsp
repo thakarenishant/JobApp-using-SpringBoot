@@ -18,7 +18,6 @@
 </head>
 <body>
 
-
 <nav class="navbar navbar-expand-lg navbar-light bg-warning">
     <div class="container">
         <a class="navbar-brand fs-1 fw-medium" href="#">Telusko Job Portal Web App</a>
@@ -39,40 +38,64 @@
     </div>
 </nav>
 
-
 <div class="container mt-5">
     <h2 class="mb-4 text-center font-weight-bold">Job Post List</h2>
 
-    <div class="row row-cols-2">
-        <c:forEach var="jobPost" items="${jobPosts}">
+    <!-- Debug information - remove after fixing -->
+    <div class="alert alert-info">
+        <p>Total jobs: <c:out value="${jobPosts.size()}" default="0"/></p>
+    </div>
 
-            <div class="col mb-4">
-                <div class="card border-dark bg-dark text-white">
-                    <div class="card-body">
-                        <h5 class="card-title">${jobPost.postProfile}</h5>
-                        <p class="card-text">
-                            <strong>Description:</strong>
-                                ${jobPost.postDesc}</p>
-                        <p class="card-text">
-                            <strong>Experience Required:</strong>
-                                ${jobPost.reqExperience}
-                            years
-                        </p>
-                        <p class="card-text">
-                            <strong>Tech Stack:</strong>
-                        <ul>
-                            <c:forEach var="tech" items="${jobPost.postTechStack}">
-                                <li>${tech}</li>
-                            </c:forEach>
-                        </ul>
-                        </p>
-                    </div>
-                    <div class="card-footer">
-                        <!-- Optional footer content -->
+    <div class="row row-cols-2">
+        <c:choose>
+            <c:when test="${empty jobPosts}">
+                <div class="col-12">
+                    <div class="alert alert-warning text-center">
+                        <h4>No jobs available at the moment</h4>
+                        <a href="/addjob" class="btn btn-primary mt-2">Add New Job</a>
                     </div>
                 </div>
-            </div>
-        </c:forEach>
+            </c:when>
+            <c:otherwise>
+                <c:forEach var="jobPost" items="${jobPosts}">
+                    <div class="col mb-4">
+                        <div class="card border-dark bg-dark text-white">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <c:out value="${jobPost.postProfile}" default="No Profile"/>
+                                </h5>
+                                <p class="card-text">
+                                    <strong>Description:</strong>
+                                    <c:out value="${jobPost.postDesc}" default="No Description"/>
+                                </p>
+                                <p class="card-text">
+                                    <strong>Experience Required:</strong>
+                                    <c:out value="${jobPost.reqExperience}" default="0"/> years
+                                </p>
+                                <p class="card-text">
+                                    <strong>Tech Stack:</strong>
+                                </p>
+                                <ul>
+                                    <c:choose>
+                                        <c:when test="${not empty jobPost.postTechStack}">
+                                            <c:forEach var="tech" items="${jobPost.postTechStack}">
+                                                <li><c:out value="${tech}"/></li>
+                                            </c:forEach>
+                                        </c:when>
+                                        <c:otherwise>
+                                            <li>No tech stack specified</li>
+                                        </c:otherwise>
+                                    </c:choose>
+                                </ul>
+                            </div>
+                            <div class="card-footer">
+                                <!-- Optional footer content -->
+                            </div>
+                        </div>
+                    </div>
+                </c:forEach>
+            </c:otherwise>
+        </c:choose>
     </div>
 </div>
 

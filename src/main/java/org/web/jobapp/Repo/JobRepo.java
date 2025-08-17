@@ -37,5 +37,6 @@ public class JobRepo {
     public void AddJob(JobPost job) {
         System.out.println(Arrays.toString(jobs.toArray()));
         jobs.add(job);
+        System.out.println("addJob called by repository");
     }
 }
